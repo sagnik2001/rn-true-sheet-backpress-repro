@@ -1,0 +1,17 @@
+--- a/src/TrueSheet.tsx
++++ b/src/TrueSheet.tsx
+@@ private handleBackPress(): boolean {
+   private handleBackPress(): boolean {
+     if (!this.isPresented || !this.isSheetVisible) return false;
+-    TrueSheetModule?.handleBackPress(this.handle);
++
++    // The native view can be detached (e.g. host screen unmounted by
++    // navigation) before onDidDismiss removes this subscription. In that
++    // window the tag is gone — treat back press as a no-op instead of throwing
++    // "Could not get native view tag" out of the BackHandler callback.
++    const nodeHandle = findNodeHandle(this.nativeRef.current);
++    if (nodeHandle == null || nodeHandle === -1) return false;
++
++    TrueSheetModule?.handleBackPress(nodeHandle);
+     return this.props.onBackPress?.() ?? true;
+   }

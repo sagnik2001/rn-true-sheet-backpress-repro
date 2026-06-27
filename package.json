@@ -1,0 +1,18 @@
+{
+  "name": "rn-true-sheet-backpress-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal repro: react-native-true-sheet handleBackPress throws 'Could not get native view tag' on Android",
+  "comment": "App.tsx is meant to be dropped into a fresh New-Arch RN app or the library's example/ app. See README.md. Versions below reflect the environment where the crash was observed.",
+  "peerDependencies": {
+    "react-native": "0.83.1"
+  },
+  "dependencies": {
+    "@lodev09/react-native-true-sheet": "^3.10.0",
+    "@react-navigation/native": "^7",
+    "@react-navigation/native-stack": "^7",
+    "react-native-gesture-handler": "*",
+    "react-native-safe-area-context": "*",
+    "react-native-screens": "*"
+  }
+}
